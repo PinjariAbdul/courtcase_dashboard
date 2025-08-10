@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case Search</title>
+</head>
+<body>
+    <h1>Search Case Status</h1>
+
+    {% if messages %}
+      <ul>
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        {% if captcha_data %}
+        <img src="{{ captcha_data }}" alt="CAPTCHA">
+        {% else %}
+            <p>No CAPTCHA loaded.</p>
+        {% endif %}
+
+        <button type="submit">Search</button>
+    </form>
+</body>
+</html>

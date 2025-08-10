@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case Result</title>
+</head>
+<body>
+    <h1>Case Search Result</h1>
+
+    {% if parsed %}
+        <p><strong>Parties:</strong> {{ parsed.parties }}</p>
+        <p><strong>Filing Date:</strong> {{ parsed.filing_date }}</p>
+        <p><strong>Next Hearing:</strong> {{ parsed.next_hearing }}</p>
+        <p><strong>Source URL:</strong> <a href="{{ parsed.source_url }}" target="_blank">{{ parsed.source_url }}</a></p>
+    {% else %}
+        <p>No results found.</p>
+    {% endif %}
+
+    <p><a href="{% url 'home' %}">Search again</a></p>
+</body>
+</html>
